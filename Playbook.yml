@@ -1,0 +1,50 @@
+---
+- name: Installing essentials  
+  hosts: Ubuntu   #Hosts where all the tasks will be download
+  become: yes     
+
+  tasks:
+    - name: Install python3, python3-pip, mariadb-server, and Javaa
+      apt:
+        name: "{{ item }}"
+        state: present
+        update_cache: yes
+      loop:
+        - python3
+        - python3-pip
+        - mariadb-server
+        - openjdk-11-jdk
+
+    - name: Start
+      service:
+        name: mariadb
+        state: started  
+        enabled: yes
+    
+    - name: Start
+      service: 
+        name: openjdk-11-jdk
+        state: started
+        enabled: yes
+
+    - name: Create table
+      mysql_query:
+        db: benedicto_db
+        sql: |
+          CREATE TABLE IF NOT EXISTS users (
+          id INT AUTO_INCREMENT PRIMARY KEY,
+          name VARCHAR(100),
+          section VAR(20)
+          );
+          INSERT INTO users (name, section) VALUES ('Benedicto', 'CPE31S1')
+
+    - name: Create a user 
+      user: 
+        name: BenedictoJr
+        shell: /bin/bash
+        home: /home/BenedictoJr
+   
+
+
+ 
+         
